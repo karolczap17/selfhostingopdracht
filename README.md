@@ -1,6 +1,6 @@
-Selfhosting Opdracht
+## Selfhosting Opdracht
 
-Vereisten
+# Vereisten
 
 [ ] Self-hosten: De infrastructuur wordt zelf beheerd.
 
@@ -28,7 +28,7 @@ Vereisten
 
 [ ] Verdediging: In staat zijn om vragen over aanpassingen en keuzes te beantwoorden.
 
-Eigen Ideeën & Stack
+# Eigen Ideeën & Stack
 
 Reverse Proxy: Traefik
 
