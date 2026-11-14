@@ -1,0 +1,13 @@
+services:
+  komga:
+    image: gotson/komga:1.x
+    container_name: komga
+    restart: unless-stopped
+    user: "1000:1000"
+    environment:
+      - TZ=Europe/Brussels
+    volumes:
+      - ./config:/config
+      - ./data:/data:ro
+    ports:
+      - "25600:25600"

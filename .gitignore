@@ -1,0 +1,10 @@
+# Data en state (hoort in je backup, niet in Git)
+data/
+config/
+
+# Secrets
+.env
+
+# Traefik certificaten (komt straks)
+acme.json
+letsencrypt/
