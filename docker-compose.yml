@@ -1,0 +1,2 @@
+include:
+  - komga/docker-compose.yml

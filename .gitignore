@@ -1,6 +1,6 @@
 # Data en state (hoort in je backup, niet in Git)
-data/
-config/
+komga/data/
+komga/config/
 
 # Secrets
 .env

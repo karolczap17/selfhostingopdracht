@@ -43,6 +43,7 @@ Statische documentatiepagina (toelichting setup)
 Eigen takenbeheer-applicatie
 
 Komga (media/strips server)
+http://localhost:25600/dashboard
 
 Nog te bepalen dienst 4
 
