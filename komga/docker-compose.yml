@@ -8,6 +8,15 @@ services:
       - TZ=Europe/Brussels
     volumes:
       - ./config:/config
-      - ./data:/data:ro
-    ports:
-      - "25600:25600"
+      - ./data:/data
+    networks:
+      - proxy
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.komga.rule=Host(`komga.localhost`)
+      - traefik.http.routers.komga.entrypoints=web
+      - traefik.http.services.komga.loadbalancer.server.port=25600
+
+networks:
+  proxy:
+    external: true

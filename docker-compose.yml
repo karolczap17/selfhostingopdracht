@@ -1,2 +1,3 @@
 include:
+  - traefik/docker-compose.yml
   - komga/docker-compose.yml
