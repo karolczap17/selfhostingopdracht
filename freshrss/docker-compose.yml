@@ -1,0 +1,22 @@
+services:
+  freshrss:
+    image: freshrss/freshrss:1.29.1  
+    container_name: freshrss
+    restart: unless-stopped
+    environment:
+      TZ: Europe/Brussels
+      CRON_MIN: "13,43"               
+    volumes:
+      - ./data:/var/www/FreshRSS/data
+      - ./extensions:/var/www/FreshRSS/extensions
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.freshrss.rule=Host(`nieuws.localhost`)
+      - traefik.http.routers.freshrss.entrypoints=web
+      - traefik.http.services.freshrss.loadbalancer.server.port=80
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true

@@ -13,7 +13,7 @@ services:
       - proxy
     labels:
       - traefik.enable=true
-      - traefik.http.routers.komga.rule=Host(`komga.localhost`)
+      - traefik.http.routers.komga.rule=Host(`comics.localhost`)
       - traefik.http.routers.komga.entrypoints=web
       - traefik.http.services.komga.loadbalancer.server.port=25600
 

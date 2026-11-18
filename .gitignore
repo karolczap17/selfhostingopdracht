@@ -1,10 +1,14 @@
-# Data en state (hoort in je backup, niet in Git)
-komga/data/
-komga/config/
-
-# Secrets
-.env
-
-# Traefik certificaten (komt straks)
+# Traefik certificaten latere datum
 acme.json
 letsencrypt/
+
+uptime-kuma/data/
+freshrss/data/
+freshrss/extensions/
+komga/config/
+komga/data/
+
+.env
+*.env
+!.env.example
+
