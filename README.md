@@ -44,6 +44,6 @@ Eigen takenbeheer-applicatie
 
 Komga (media/strips server)
 
-Nog te bepalen dienst 4
+FreshRSS (nieuws feed)
 
-Nog te bepalen dienst 5
+Uptime Kuma (status van je services bekijken)
