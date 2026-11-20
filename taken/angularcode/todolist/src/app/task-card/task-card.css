@@ -1,0 +1,70 @@
+:host {
+  display: block;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(90, 60, 30, 0.12);
+}
+
+/* links */
+.title {
+  justify-self: start;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.title:hover {
+  color: var(--accent);
+}
+
+/* midden */
+.info {
+  justify-self: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* rechts */
+.label {
+  justify-self: end;
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  color: white;
+}
+
+.label.todo { background: var(--todo); }
+.label.done { background: var(--done); }
+.label.postponed { background: var(--postponed); color: var(--text); }
+
+/* smalle schermen: info onder de titel */
+@media (max-width: 600px) {
+  .card {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'title label'
+      'info  info';
+  }
+  .title { grid-area: title; }
+  .label { grid-area: label; }
+  .info  { grid-area: info; justify-self: start; }
+}

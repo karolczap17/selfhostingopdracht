@@ -1,0 +1,20 @@
+<app-panel titel="To-do tasks">
+  <nav acties class="filters">
+    @for (s of statuses; track s) {
+      <a
+        routerLink="/tasks"
+        [queryParams]="{ status: s === 'all' ? null : s }"
+        queryParamsHandling="merge"
+        [class.actief]="activeStatus() === s"
+      >{{ s }}</a>
+    }
+  </nav>
+
+  <p class="teller">{{ filtered().length }} of {{ total() }} tasks</p>
+
+  @for (task of filtered(); track task.id) {
+    <app-task-card [task]="task" />
+  } @empty {
+    <p>No tasks fit the current filter.</p>
+  }
+</app-panel>

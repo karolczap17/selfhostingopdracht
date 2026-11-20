@@ -1,0 +1,18 @@
+<header>
+  <h1>
+    <a routerLink="/tasks">To-do's</a>
+  </h1>
+  <nav>
+    <a routerLink="/tasks" routerLinkActive="actief" ariaCurrentWhenActive="page">Current Tasks</a>
+    <a
+      routerLink="/task/new"
+      [queryParams]="{ code: 'tofik123' }"
+      routerLinkActive="actief"
+      ariaCurrentWhenActive="page"
+      >New Task</a
+    >
+  </nav>
+</header>
+<main>
+  <router-outlet />
+</main>

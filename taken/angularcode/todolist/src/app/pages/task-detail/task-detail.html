@@ -1,0 +1,41 @@
+@if (task(); as t) {
+  <app-panel [titel]="t.title">
+    <nav acties class="back">
+      <a routerLink="/tasks">&larr; Back to tasks</a>
+    </nav>
+
+    <dl class="details">
+      <div class="tile">
+        <dt>Do before</dt>
+        <dd>{{ t.date | date: 'EEEE, dd MMMM yyyy' }}</dd>
+      </div>
+      <div class="tile">
+        <dt>Status</dt>
+        <dd><span class="label" [class]="t.status">{{ t.status }}</span></dd>
+      </div>
+    </dl>
+
+    <section class="block">
+      <h3>Change status</h3>
+      <div class="status-grid">
+        @for (s of statuses; track s) {
+          <button
+            type="button"
+            class="status-btn"
+            [class.current]="t.status === s"
+            (click)="setStatus(s)"
+          >{{ s }}</button>
+        }
+      </div>
+    </section>
+
+    <section class="block danger-zone">
+      <h3>Danger zone</h3>
+      <button type="button" class="danger" (click)="remove()">Delete task</button>
+    </section>
+  </app-panel>
+} @else {
+  <app-panel titel="No task found.">
+    <p>Task was not found. <a routerLink="/tasks">Go back to all tasks</a></p>
+  </app-panel>
+}

@@ -1,0 +1,116 @@
+.back a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.back a:hover { text-decoration: underline; }
+
+/* Details als twee tegels */
+.details {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1rem;
+  margin: 0 0 2rem;
+}
+
+.tile {
+  padding: 1rem 1.25rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.tile dt {
+  margin-bottom: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tile dd {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+/* Label */
+.label {
+  display: inline-block;
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  color: white;
+}
+
+.label.todo { background: var(--todo); }
+.label.done { background: var(--done); }
+.label.postponed { background: var(--postponed); color: var(--text); }
+
+/* Secties */
+.block { margin-bottom: 1.5rem; }
+
+.block h3 {
+  margin: 0 0 0.75rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Statusknoppen: grid met ruimte ertussen */
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.status-btn {
+  padding: 0.8rem 1rem;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  text-transform: capitalize;
+}
+
+.status-btn:hover:not(:disabled) {
+  background: var(--cream-dark);
+  border-color: var(--accent);
+}
+
+.status-btn.current {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+
+/* Verwijderen: apart, onderaan */
+.danger-zone {
+  margin: 2rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px dashed var(--border);
+}
+
+.danger {
+  background: transparent;
+  color: var(--error);
+  border: 1px solid var(--error);
+}
+
+.danger:hover:not(:disabled) {
+  background: var(--error);
+  color: white;
+}
+
+/* Smalle schermen */
+@media (max-width: 600px) {
+  .details,
+  .status-grid {
+    grid-template-columns: 1fr;
+  }
+}

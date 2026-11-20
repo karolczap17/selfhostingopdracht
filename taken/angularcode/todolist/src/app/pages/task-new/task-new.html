@@ -1,0 +1,24 @@
+<div class="two">
+  <app-panel titel="New task">
+    <form (submit)="save($event)">
+      @let title = taskForm.title();
+      <label for="title">Title</label>
+      <input id="title" [formField]="taskForm.title">
+      @if (title.touched() && title.invalid()) {
+        <p class="error">{{ title.errors()[0].message }}</p>
+      }
+
+      @let date = taskForm.date();
+      <label for="date">Do before</label>
+      <input id="date" type="date" [formField]="taskForm.date">
+      @if (date.touched() && date.invalid()) {
+        <p class="error">{{ date.errors()[0].message }}</p>
+      }
+      <button type="submit" [disabled]="taskForm().invalid()">Save</button>
+    </form>
+  </app-panel>
+
+  <app-panel titel="How it looks on the card">
+    <app-task-card [task]="preview()" />
+  </app-panel>
+</div>

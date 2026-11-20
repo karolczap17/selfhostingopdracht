@@ -1,0 +1,67 @@
+:root {
+  --cream: #faf3e0;
+  --cream-dark: #f1e5c8;
+  --card: #fffaf0;
+  --border: #e3d3b0;
+  --text: #3b2f2f;
+  --muted: #8a7a68;
+  --accent: #c8693f;
+  --accent-dark: #a9532e;
+  --todo: #c8693f;
+  --done: #7a9a6b;
+  --postponed: #d9a441;
+  --error: #b3392f;
+  --radius: 12px;
+  --shadow: 0 2px 8px rgba(90, 60, 30, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+}
+
+/* Formulieren */
+label {
+  display: block;
+  margin: 1rem 0 0.25rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+button {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+
+button:hover:not(:disabled) { background: var(--accent-dark); }
+button:active:not(:disabled) { transform: translateY(1px); }
+button:disabled { background: var(--border); color: var(--muted); cursor: not-allowed; }
+
+.error { color: var(--error); font-size: 0.85rem; margin: 0.25rem 0 0; }

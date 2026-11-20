@@ -1,0 +1,5 @@
+<div class="card">
+  <a [routerLink]="['/task', task().id]" class="title">{{ task().title }}</a>
+  <span class="info">Do before: {{ task().date | date: 'dd/MM/yyyy' }}</span>
+  <span class="label" [class]="task().status">{{ task().status }}</span>
+</div>
