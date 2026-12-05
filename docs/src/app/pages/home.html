@@ -1,0 +1,55 @@
+<h1>My self-hosting setup</h1>
+<p class="lead">All services run in Docker on my own computer. Traefik routes the traffic.</p>
+
+<section class="card">
+  <h2>Services</h2>
+  <div class="table"><table>
+    <tr><th>Service</th><th>Purpose</th><th>Local address</th></tr>
+    <tr><td><a routerLink="/docs-site">Documentation</a></td><td>This site</td><td><code>docs.localhost</code></td></tr>
+    <tr><td><a routerLink="/tasks">Tasks</a></td><td>My own to-do app with MySQL</td><td><code>tasks.localhost</code></td></tr>
+    <tr><td><a routerLink="/komga">Komga</a></td><td>Comics library</td><td><code>comics.localhost</code></td></tr>
+    <tr><td><a routerLink="/freshrss">FreshRSS</a></td><td>News feeds</td><td><code>nieuws.localhost</code></td></tr>
+    <tr><td><a routerLink="/uptime-kuma">Uptime Kuma</a></td><td>Monitoring</td><td><code>status.localhost</code></td></tr>
+  </table></div>
+</section>
+
+<section class="card">
+  <h2>How to start</h2>
+  <p>Requirements: Git, Docker with Docker Compose, and Tailscale for public access.</p>
+<pre><code>git clone https://github.com/karolczap17/selfhostingopdracht.git
+cd selfhostingopdracht
+docker network create proxy
+cp taken/.env.example taken/.env   # then set your own passwords
+docker compose up -d --build</code></pre>
+  <p>Check that everything runs with <code>docker compose ps</code>.</p>
+</section>
+
+<section class="card">
+  <h2>Public access</h2>
+  <p>Tailscale Funnel gives HTTPS on a public address and forwards it to Traefik.</p>
+<pre><code>sudo tailscale up
+sudo tailscale funnel --bg 80
+tailscale funnel status
+sudo tailscale funnel --https=443 off   # turn public access off</code></pre>
+  <p>At the moment only this documentation site has a public route.</p>
+</section>
+
+<section class="card">
+  <h2>Project requirements</h2>
+  <div class="table"><table>
+    <tr><th>Requirement</th><th>Status</th><th>How</th></tr>
+    <tr><td>Self-hosted</td><td>Done</td><td>Runs on my own computer</td></tr>
+    <tr><td>Public over HTTPS</td><td>In progress</td><td>Tailscale Funnel, documentation only so far</td></tr>
+    <tr><td>Reverse proxy to 5 public services</td><td>In progress</td><td>Traefik routes all five locally</td></tr>
+    <tr><td>Static page explaining the setup</td><td>Done</td><td>This site</td></tr>
+    <tr><td>Backup strategy</td><td>Planned</td><td>Not set up yet</td></tr>
+    <tr><td>Authentication</td><td>Planned</td><td>Authelia</td></tr>
+    <tr><td>Own application</td><td>Done</td><td>Tasks app</td></tr>
+    <tr><td>Database integration</td><td>Done</td><td>MySQL, reachable only on an internal network</td></tr>
+    <tr><td>Good hygiene</td><td>In progress</td><td>Secrets in <code>.env</code>, database not published</td></tr>
+    <tr><td>Services I really use</td><td>To explain</td><td>See each service page</td></tr>
+    <tr><td>Automation</td><td>In progress</td><td>One Compose command builds and starts the stack</td></tr>
+    <tr><td>Version control</td><td>Done</td><td>Git and GitHub</td></tr>
+    <tr><td>Defence</td><td>To do</td><td>Be able to explain every choice</td></tr>
+  </table></div>
+</section>

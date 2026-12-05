@@ -11,7 +11,7 @@ services:
       - ./extensions:/var/www/FreshRSS/extensions
     labels:
       - traefik.enable=true
-      - traefik.http.routers.freshrss.rule=Host(`nieuws.localhost`)
+      - traefik.http.routers.freshrss.rule=Host(`news.localhost`)
       - traefik.http.routers.freshrss.entrypoints=web
       - traefik.http.services.freshrss.loadbalancer.server.port=80
     networks:

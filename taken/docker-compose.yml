@@ -36,6 +36,24 @@ services:
     networks:
       - backend
       - proxy
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.taken-api.rule=Host(`oa.tailf7c354.ts.net`) && PathPrefix(`/api`)
+      - traefik.http.routers.taken-api.entrypoints=tasks
+      - traefik.http.services.taken-api.loadbalancer.server.port=3000
+      - traefik.http.routers.taken-api.middlewares=authelia@docker
+  web:
+    build: ./angularcode/todolist
+    container_name: taken-web
+    restart: unless-stopped
+    networks:
+      - proxy
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.taken.rule=Host(`oa.tailf7c354.ts.net`)
+      - traefik.http.routers.taken.entrypoints=tasks
+      - traefik.http.services.taken.loadbalancer.server.port=80
+      - traefik.http.routers.taken.middlewares=authelia@docker
 
 volumes:
   db-data:

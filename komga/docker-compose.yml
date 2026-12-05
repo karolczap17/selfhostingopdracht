@@ -6,6 +6,7 @@ services:
     user: "1000:1000"
     environment:
       - TZ=Europe/Brussels
+      - SERVER_SERVLET_CONTEXTPATH=/komga
     volumes:
       - ./config:/config
       - ./data:/data
@@ -13,7 +14,7 @@ services:
       - proxy
     labels:
       - traefik.enable=true
-      - traefik.http.routers.komga.rule=Host(`comics.localhost`)
+      - traefik.http.routers.komga.rule=(Host(`oa.tailf7c354.ts.net`) || Host(`comics.localhost`)) && PathPrefix(`/komga`)
       - traefik.http.routers.komga.entrypoints=web
       - traefik.http.services.komga.loadbalancer.server.port=25600
 

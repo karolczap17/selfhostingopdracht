@@ -1,0 +1,31 @@
+<h1>Tasks</h1>
+<p class="lead">My own application for managing to-dos.</p>
+
+<section class="card">
+  <h2>How it works</h2>
+  <ul>
+    <li><strong>web</strong>: Angular app served by nginx</li>
+    <li><strong>api</strong>: Node.js with Express</li>
+    <li><strong>db</strong>: MySQL 8.4, data kept in the volume <code>db-data</code></li>
+  </ul>
+  <p>Traefik sends <code>/api</code> to the API and everything else to the web app. The database is only on the internal <code>backend</code> network.</p>
+</section>
+
+<section class="card">
+  <h2>Using it</h2>
+  <ul>
+    <li>Add a task with a title and a date</li>
+    <li>Set it to todo, done or postponed</li>
+    <li>Filter by status or delete a task</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>Start</h2>
+  <pre><code>docker compose up -d --build db api web</code></pre>
+</section>
+
+<section class="card">
+  <h2>Security</h2>
+  <p>The API has no authentication yet, so this app must stay private until Authelia protects both the app and <code>/api</code>.</p>
+</section>

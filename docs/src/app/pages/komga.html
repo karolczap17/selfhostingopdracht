@@ -1,0 +1,21 @@
+<h1>Komga</h1>
+<p class="lead">A server for reading my comics in the browser.</p>
+
+<section class="card">
+  <h2>How it works</h2>
+  <ul>
+    <li>Books are stored in <code>komga/data</code>, mounted as <code>/data</code></li>
+    <li>Settings are stored in <code>komga/config</code></li>
+    <li>The container runs as user 1000</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>Start</h2>
+  <pre><code>docker compose up -d komga</code></pre>
+</section>
+
+<section class="card">
+  <h2>Adding books</h2>
+  <p>Copy files into <code>komga/data</code>, for example over SFTP, then scan the library in Komga.</p>
+</section>

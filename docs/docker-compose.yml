@@ -1,0 +1,16 @@
+services:
+  docs:
+    build: .
+    container_name: docs
+    restart: unless-stopped
+    networks:
+      - proxy
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.docs.rule=Host(`oa.tailf7c354.ts.net`) || Host(`docs.localhost`)
+      - traefik.http.routers.docs.entrypoints=web
+      - traefik.http.services.docs.loadbalancer.server.port=80
+
+networks:
+  proxy:
+    external: true

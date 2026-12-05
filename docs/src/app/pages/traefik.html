@@ -1,0 +1,17 @@
+<h1>Traefik</h1>
+<p class="lead">The reverse proxy in front of all services.</p>
+
+<section class="card">
+  <h2>How it works</h2>
+  <p>Traefik reads Docker labels and routes each request by hostname or path to the right container over the <code>proxy</code> network. Containers are only exposed when they have <code>traefik.enable=true</code>.</p>
+</section>
+
+<section class="card">
+  <h2>Start</h2>
+  <pre><code>docker compose up -d traefik</code></pre>
+</section>
+
+<section class="card">
+  <h2>Check problems</h2>
+  <pre><code>docker compose logs traefik --tail 30</code></pre>
+</section>

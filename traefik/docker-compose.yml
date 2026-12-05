@@ -8,8 +8,12 @@ services:
       - --providers.docker.exposedByDefault=false
       - --providers.docker.network=proxy
       - --entrypoints.web.address=:80
+      - --entrypoints.tasks.address=:8081
+      - --entrypoints.web.forwardedHeaders.trustedIPs=172.19.0.1/32
+      - --entrypoints.tasks.forwardedHeaders.trustedIPs=172.19.0.1/32
     ports:
       - "80:80"
+      - "127.0.0.1:8081:8081"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
     networks:
