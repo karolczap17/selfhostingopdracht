@@ -1,14 +1,12 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { formatDate } from '@angular/common';
 import { Task, Status } from '../models/task';
 
 @Injectable({ providedIn: 'root' })
 export class TaskService {
-  private readonly _tasks = signal<Task[]>([
-  { id: 1, title: 'Boodschappen doen', date: new Date(2026, 10, 22), status: 'todo' },
-  { id: 2, title: 'Rapport afwerken', date: new Date(2026, 10, 25), status: 'done' },
-  { id: 3, title: 'Tandarts bellen', date: new Date(2026, 10, 28), status: 'postponed' },
-]);
-private nextId = 4;
+  private readonly http = inject(HttpClient);
+  private readonly _tasks = signal<Task[]>([]);
 
   readonly tasks = this._tasks.asReadonly();
 
@@ -17,22 +15,28 @@ private nextId = 4;
   readonly postponed = computed(() => this._tasks().filter(t => t.status === 'postponed').length);
   readonly remaining = computed(() => this._tasks().filter(t => t.status === 'todo').length);
 
-  add(title: string, date:Date): void {
-    const trimmed = title.trim();
-    if (!trimmed) return;
-    this._tasks.update(tasks => [
-      ...tasks,
-      { id: this.nextId++, title: trimmed,date, status: 'todo' },
-    ]);
+  constructor() {
+    this.load();
   }
 
-  setStatus(id: number, status: Status): void {
-    this._tasks.update(tasks =>
-      tasks.map(t => (t.id === id ? { ...t, status } : t)),
+  private load(): void {
+    this.http.get<Task[]>('/api/tasks').subscribe(tasks =>
+      this._tasks.set(tasks.map(t => ({ ...t, date: new Date(t.date) }))),
     );
   }
 
+  add(title: string, date: Date): void {
+    const trimmed = title.trim();
+    if (!trimmed) return;
+    const body = { title: trimmed, date: formatDate(date, 'yyyy-MM-dd', 'en-US') };
+    this.http.post('/api/tasks', body).subscribe(() => this.load());
+  }
+
+  setStatus(id: number, status: Status): void {
+    this.http.patch(`/api/tasks/${id}`, { status }).subscribe(() => this.load());
+  }
+
   remove(id: number): void {
-    this._tasks.update(tasks => tasks.filter(t => t.id !== id));
+    this.http.delete(`/api/tasks/${id}`).subscribe(() => this.load());
   }
 }
