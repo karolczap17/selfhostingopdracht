@@ -12,3 +12,5 @@ komga/data/
 *.env
 !.env.example
 
+node_modules/
+
