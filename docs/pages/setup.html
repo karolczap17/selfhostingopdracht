@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overzicht van de installatie | Mijn Setup</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="btn secondary" href="/">← Terug naar startpagina</a>
+  <h1>Overzicht van de installatie</h1>
+
+  <h2>Waarom?</h2>
+  <p>Het doel van dit project is om verschillende nuttige diensten op een eigen beheerde omgeving te laten draaien. Met Docker Compose worden de diensten gestart en met een gedeeld netwerk met de reverse proxy verbonden.</p>
+
+  <h2>Hoe is het ingesteld?</h2>
+  <p>Het hoofdbestand <code>docker-compose.yml</code> voegt de Compose-bestanden van de afzonderlijke onderdelen samen. Zo blijft de configuratie per dienst overzichtelijk, terwijl de volledige omgeving als één geheel kan worden gestart.</p>
+  <p>Traefik is het toegangspunt voor het webverkeer. Toepassingen die via de proxy bereikbaar moeten zijn, worden verbonden met het externe netwerk <code>proxy</code> en krijgen routeringslabels. De takenbeheerapplicatie gebruikt daarnaast een afzonderlijk intern netwerk voor de communicatie tussen de API en de MySQL-databank. Authelia verzorgt de authenticatie voor routes waarop de middleware is ingeschakeld.</p>
+  <pre><code>include:
+  - traefik/docker-compose.yml
+  - komga/docker-compose.yml
+  - freshrss/docker-compose.yml
+  - uptime-kuma/docker-compose.yml
+  - taken/docker-compose.yml
+  - docs/docker-compose.yml
+  - authelia/docker-compose.yml</code></pre>
+
+  <h2>Opmerkingen</h2>
+  <ul>
+    <li>Elke dienst heeft een eigen map met configuratiebestanden. Dat maakt het project makkelijker te onderhouden.</li>
+    <li>Gegevens worden bewaard in gekoppelde hostmappen of Docker-volumes, afhankelijk van de dienst.</li>
+    <li>De README vermeldt publieke toegang via HTTPS als vereiste. Controleer daarom of de publieke domeinnaam, DNS-instellingen en HTTPS-configuratie volledig zijn ingesteld.</li>
+    <li>Geheime waarden en instellingen die per omgeving verschillen, worden best buiten de versiebeheerbestanden gehouden.</li>
+  </ul>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Strips | Mijn Setup</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="btn secondary" href="/">← Terug naar startpagina</a>
+  <h1>Strips – Komga</h1>
+
+  <h2>Waarom?</h2>
+  <p>Komga wordt gebruikt als persoonlijke digitale bibliotheek voor strips en andere ondersteunde leesbestanden. Het maakt het mogelijk om de verzameling op één centrale plaats te beheren en te lezen.</p>
+
+  <h2>Hoe is het ingesteld?</h2>
+  <p>Komga draait in een Docker-container en is verbonden met het gedeelde netwerk <code>proxy</code>. De configuratie en bibliotheekbestanden worden bewaard in de mappen <code>./config</code> en <code>./data</code>. De container wordt uitgevoerd met gebruikers- en groeps-ID <code>1000:1000</code>.</p>
+  <p>Komga luistert intern op poort <code>25600</code>. Het basispad is ingesteld op <code>/komga</code>. Traefik stuurt aanvragen voor dat pad door naar de Komga-container.</p>
+  <pre><code>komga:
+  image: gotson/komga:1.x
+  restart: unless-stopped
+  user: "1000:1000"
+  environment:
+    - TZ=Europe/Brussels
+    - SERVER_SERVLET_CONTEXTPATH=/komga
+  volumes:
+    - ./config:/config
+    - ./data:/data
+  networks:
+    - proxy</code></pre>
+
+  <h2>Opmerkingen</h2>
+  <ul>
+    <li>Doordat de gegevens op de host worden bewaard, blijven ze bestaan wanneer de container opnieuw wordt aangemaakt.</li>
+    <li>Een vast versienummer voor de Docker-image maakt toekomstige updates beter voorspelbaar.</li>
+    <li>De gebruiker waarmee de container draait, moet voldoende rechten hebben op de mappen met bibliotheekbestanden.</li>
+  </ul>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reverse proxy | Mijn Setup</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="btn secondary" href="/">← Terug naar startpagina</a>
+  <h1>Reverse proxy – Traefik</h1>
+
+  <h2>Waarom?</h2>
+  <p>Traefik is de reverse proxy van deze selfhostingomgeving. In plaats van voor elke toepassing een aparte poort publiek beschikbaar te maken, stuurt Traefik inkomende aanvragen door naar de juiste Docker-container op basis van de ingestelde regels.</p>
+
+  <h2>Hoe is het ingesteld?</h2>
+  <p>Traefik gebruikt de Docker-provider om containers te ontdekken. Automatische blootstelling staat uit via <code>exposedByDefault=false</code>. Een dienst moet dus expliciet aangeven dat Traefik hem mag publiceren met het label <code>traefik.enable=true</code>. De containers communiceren met Traefik via het externe Docker-netwerk <code>proxy</code>.</p>
+  <p>Poort <code>80</code> is gekoppeld aan het <code>web</code>-entrypoint. Een tweede entrypoint, <code>tasks</code>, luistert intern op poort <code>8081</code> en is op de host enkel bereikbaar via het lokale adres.</p>
+  <pre><code>command:
+  - --providers.docker=true
+  - --providers.docker.exposedByDefault=false
+  - --providers.docker.network=proxy
+  - --entrypoints.web.address=:80
+  - --entrypoints.tasks.address=:8081
+ports:
+  - "80:80"
+  - "127.0.0.1:8081:8081"
+volumes:
+  - /var/run/docker.sock:/var/run/docker.sock:ro</code></pre>
+
+  <h2>Opmerkingen</h2>
+  <ul>
+    <li>De Docker-socket is alleen-lezen gekoppeld, maar toegang tot de Docker-socket blijft gevoelig vanuit veiligheidsoogpunt.</li>
+    <li>De afzonderlijke diensten geven via Docker-labels hun routeringsregels en interne poorten door aan Traefik.</li>
+    <li>In de getoonde configuratie staat een HTTP-entrypoint op poort 80. Een TLS-entrypoint, certificaatresolver en automatische doorverwijzing naar HTTPS zijn hierin niet zichtbaar. Controleer dit als publieke HTTPS-toegang vereist is.</li>
+  </ul>
+</body>
+</html>

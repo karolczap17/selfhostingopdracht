@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My Self-Hosting Setup</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="intro">
+      <h1>Mijn Self-Hosting Setup</h1>
+      <p>Hier kan u vinden wat ik heb en hoe het werkt.</p>
+    </div>
+    <nav class="nav">
+      <a class="btn" href="/pages/setup.html">Setup</a>
+      <a class="btn" href="/pages/proxy.html">Reverse proxy &amp; access</a>
+      <a class="btn" href="/pages/auth.html">Authentication</a>
+      <a class="btn" href="/pages/backups.html">Backups</a>
+      <a class="btn" href="/pages/todo.html">To Do List</a>
+      <a class="btn" href="/pages/auto.html">Automation &amp; Git</a>
+      <a class="btn" href="/pages/news.html">News</a>
+      <a class="btn" href="/pages/comics.html">Comics</a>
+      <a class="btn" href="/pages/monitor.html">monitoring van services</a>
+    </nav>
+
+    <div class="card">
+      <h2>Diensten</h2>
+      <ul>
+        <li>
+          <a href="http://oa.tailf7c354.ts.net/komga">Komga</a>: Dienst om
+          comics te beheren en te lezen.
+        </li>
+        <li>
+          <a href="#">Takenbeheer</a>: Eigen applicatie om je taken bij te
+          houden. (Link nog in te stellen.)
+        </li>
+        <li>
+          <a href="#">Uptime Kuma</a>: Toont of je diensten beschikbaar zijn.
+          (Link nog in te stellen.)
+        </li>
+        <li>
+          <a href="#">FreshRSS</a>: Verzamelt nieuwsberichten van gekozen
+          bronnen. (Link nog in te stellen.)
+        </li>
+        <li>
+          <a href="http://oa.tailf7c354.ts.net/">Documentatie</a>: Uitleg over
+          de volledige selfhostingomgeving.
+        </li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Zelf aan de slag</h2>
+      <p>Stappenplan om mijn config zelf te bouwen.</p>
+
+      <ol>
+        <li>
+          <strong>Docker installeren</strong>
+          <p>
+            Installeer Docker en Docker Compose op de machine waarop je de
+            diensten wilt hosten. Controleer of Docker correct werkt voordat je
+            verdergaat.
+          </p>
+        </li>
+
+        <li>
+          <strong>De repository clonen</strong>
+          <p>Haal de projectbestanden op via GitHub:</p>
+          <pre><code>git clone https://github.com/karolczap17/selfhostingopdracht.git
+cd selfhostingopdracht</code></pre>
+        </li>
+
+        <li>
+          <strong>De nodige mappen aanmaken</strong>
+          <p>
+            Niet alle mappen staan in de repository. Sommige mappen worden
+            gebruikt om configuratie en gegevens van de toepassingen lokaal te
+            bewaren. Maak daarom zelf de ontbrekende <code>config</code>- en
+            <code>data</code>-mappen aan in de juiste servicemappen. Controleer
+            per dienst welke mappen nodig zijn in het Docker Compose-bestand.
+          </p>
+          <p>
+            Deze mappen staan niet in GitHub omdat ze gegevens bevatten die
+            lokaal bewaard moeten blijven, zoals instellingen,
+            gebruikersgegevens en bestanden.
+          </p>
+        </li>
+
+        <li>
+          <strong>Omgevingsvariabelen instellen</strong>
+          <p>
+            Maak de nodige omgevingsvariabelen aan op basis van de configuratie.
+            Denk bijvoorbeeld aan wachtwoorden, databankgegevens en geheime
+            sleutels. Gebruik hiervoor een lokaal <code>.env</code>-bestand en
+            plaats gevoelige gegevens nooit openbaar op GitHub. (Bij taken zie
+            je ook een voorbeeld van mogelijke .env variabelen)
+          </p>
+        </li>
+
+        <li>
+          <strong>De domeinnaam en netwerkconfiguratie instellen</strong>
+          <p>
+            Controleer de domeinnaam en pas de routeringsregels van Traefik aan.
+            Zorg ervoor dat de nodige DNS-instellingen correct staan en dat de
+            Docker-diensten met het juiste netwerk verbonden zijn.
+          </p>
+        </li>
+
+        <li>
+          <strong>De diensten opstarten</strong>
+          <p>
+            Wanneer alle configuratiebestanden en mappen klaarstaan, kan je de
+            volledige omgeving opstarten vanuit de hoofdmap:
+          </p>
+          <pre><code>docker compose up -d</code></pre>
+        </li>
+
+        <li>
+          <strong>Controleren of alles werkt</strong>
+          <p>
+            Controleer met het volgende commando of alle containers correct
+            draaien:
+          </p>
+          <pre><code>docker compose ps</code></pre>
+          <p>Werkt een bepaalde dienst niet? Bekijk dan de logs met:</p>
+          <pre><code>docker compose logs -f</code></pre>
+        </li>
+
+        <li>
+          <strong>De diensten gebruiken</strong>
+          <p>
+            Als alles correct draait, kan je de toepassingen openen via hun
+            ingestelde domeinnamen. Controleer ook of de beveiliging en
+            HTTPS-verbinding correct werken.
+          </p>
+        </li>
+
+        <li>
+          <strong>Tailscale Funnel instellen</strong>
+          <p>
+            Om mijn diensten ook van buiten mijn eigen netwerk bereikbaar te
+            maken, gebruik ik Tailscale Funnel. Hiermee krijgt mijn server een
+            publiek HTTPS-adres.
+          </p>
+          <p>
+            Ik gebruik Funnel om het verkeer door te sturen naar Traefik.
+            Traefik zorgt er vervolgens voor dat bezoekers bij de juiste dienst
+            terechtkomen.
+          </p>
+        </li>
+      </ol>
+
+      <h2>Enkele aandachtspunten</h2>
+      <ul>
+        <li>Maak regelmatig back-ups van je configuratie en gegevens.</li>
+        <li>
+          Bewaar wachtwoorden en geheime sleutels niet in je Git-repository.
+        </li>
+        <li>
+          Controleer regelmatig of er updates beschikbaar zijn voor de
+          Docker-images.
+        </li>
+        <li>
+          Zorg ervoor dat de nodige mappen en bestandsrechten correct ingesteld
+          zijn.
+        </li>
+      </ul>
+    </div>
+  </body>
+</html>

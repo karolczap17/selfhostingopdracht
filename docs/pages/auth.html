@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Authenticatie | Mijn Setup</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="btn secondary" href="/">← Terug naar startpagina</a>
+  <h1>Authenticatie – Authelia</h1>
+
+  <h2>Waarom?</h2>
+  <p>Authelia voegt een extra authenticatielaag toe aan de diensten die achter de reverse proxy bereikbaar zijn. Zo kunnen onbevoegde gebruikers niet zomaar toegang krijgen tot afgeschermde toepassingen.</p>
+
+  <h2>Hoe is het ingesteld?</h2>
+  <p>Authelia draait in een Docker-container en is verbonden met het gedeelde netwerk <code>proxy</code>. De configuratie wordt bewaard in de map <code>./config</code>, die in de container beschikbaar is als <code>/config</code>. Geheime waarden, zoals de sessiesleutel en de sleutel voor gegevensversleuteling, worden via omgevingsvariabelen ingesteld.</p>
+  <p>Traefik gebruikt de ForwardAuth-functie van Authelia om te controleren of een aanvraag toegelaten is. Bij een geslaagde controle kan Authelia gebruikersinformatie, zoals de gebruikersnaam, groepen en het e-mailadres, doorgeven aan de toepassing.</p>
+  <pre><code>authelia:
+  image: authelia/authelia:4.39.16
+  restart: unless-stopped
+  environment:
+    TZ: Europe/Brussels
+    AUTHELIA_SESSION_SECRET: ${AUTHELIA_SESSION_SECRET}
+    AUTHELIA_STORAGE_ENCRYPTION_KEY: ${AUTHELIA_STORAGE_ENCRYPTION_KEY}
+  volumes:
+    - ./config:/config
+  networks:
+    - proxy</code></pre>
+
+  <h2>Opmerkingen</h2>
+  <ul>
+    <li>Authelia verzorgt de authenticatie; Traefik blijft de reverse proxy.</li>
+    <li>De geheime waarden mogen niet openbaar in Git terechtkomen.</li>
+    <li>Welke diensten beschermd zijn, hangt ook af van de Authelia-configuratie en de middlewarelabels bij de diensten.</li>
+  </ul>
+</body>
+</html>

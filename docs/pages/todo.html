@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Takenbeheer | Mijn Setup</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="btn secondary" href="/">← Terug naar startpagina</a>
+  <h1>Takenbeheer – Eigen toepassing</h1>
+
+  <h2>Waarom?</h2>
+  <p>De takenbeheerapplicatie is de toepassing die ik zelf voor deze opdracht hebben gebouwd. Ze biedt een eigen dienst aan en toont hoe een toepassing gegevens kan opslaan en opvragen uit een databank.</p>
+
+  <h2>Hoe is het ingesteld?</h2>
+  <p>De toepassing bestaat uit drie Docker-services: een frontend, een API en een MySQL database. De frontend wordt gebouwd vanuit <code>./angularcode/todolist</code> en de API vanuit <code>./api</code>. De API maakt verbinding met de databank via de servicenaam <code>db</code>.</p>
+  <p>De databank gebruikt een benoemd Docker-volume met de naam <code>db-data</code>. Dat volume is aangesloten op een intern netwerk. De API is daarnaast verbonden met het gedeelde netwerk <code>proxy</code>. De API start pas wanneer de gezondheidscontrole van de databank geslaagd is. Traefik stuurt aanvragen voor de frontend en de API afzonderlijk door en gebruikt daarbij de Authelia-middleware.</p>
+  <pre><code>db:
+  image: mysql:8.4
+  volumes:
+    - db-data:/var/lib/mysql
+    - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+  networks:
+    - backend
+
+api:
+  build: ./api
+  depends_on:
+    db:
+      condition: service_healthy
+  networks:
+    - backend
+    - proxy
+
+web:
+  build: ./angularcode/todolist
+  networks:
+    - proxy</code></pre>
+
+  <h2>Opmerkingen</h2>
+  <ul>
+    <li>De databank is niet rechtstreeks bereikbaar via Traefik of een gepubliceerde hostpoort.</li>
+    <li>De databankgegevens worden via omgevingsvariabelen ingesteld. Bewaar wachtwoorden en andere geheimen niet in Git.</li>
+    <li>Het Docker-volume bewaart de gegevens wanneer containers opnieuw worden aangemaakt, maar is op zichzelf geen back-up.</li>
+    <li>De API gebruikt het <code>tasks</code>-entrypoint van Traefik.</li>
+    <li>De webapplicatie heeft geen <code>depends_on</code> naar de API nodig. Ze kunnen onafhankelijk opstarten, omdat de frontend pas met de API communiceert wanneer er gegevens nodig zijn.</li>
+  </ul>
+</body>
+</html>

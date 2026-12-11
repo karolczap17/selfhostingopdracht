@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monitoring | Mijn Setup</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="btn secondary" href="/">← Terug naar startpagina</a>
+  <h1>Monitoring – Uptime Kuma</h1>
+
+  <h2>Waarom?</h2>
+  <p>Uptime Kuma wordt gebruikt om te controleren of de verschillende diensten beschikbaar zijn. Via een centraal dashboard kan je de status van ingestelde controles opvolgen.</p>
+
+  <h2>Hoe is het ingesteld?</h2>
+  <p>Uptime Kuma draait in een Docker-container en is verbonden met het gedeelde netwerk <code>proxy</code>. De toepassingsgegevens worden bewaard in <code>./data</code>, gekoppeld aan <code>/app/data</code> in de container. Daardoor blijven de instellingen en monitoringsgegevens behouden wanneer de container opnieuw wordt aangemaakt.</p>
+  <p>De webinterface luistert intern op poort <code>3001</code>. Traefik stuurt aanvragen voor <code>status.localhost</code> door naar die poort.</p>
+  <pre><code>uptime-kuma:
+  image: louislam/uptime-kuma:2
+  restart: unless-stopped
+  volumes:
+    - ./data:/app/data
+  labels:
+    - traefik.enable=true
+    - traefik.http.routers.kuma.rule=Host(`status.localhost`)
+    - traefik.http.routers.kuma.entrypoints=web
+    - traefik.http.services.kuma.loadbalancer.server.port=3001
+  networks:
+    - proxy</code></pre>
+
+  <h2>Opmerkingen</h2>
+  <ul>
+    <li>Je moet eerst controles toevoegen in Uptime Kuma voordat het dashboard nuttige informatie toont.</li>
+    <li>De configuratie gebruikt momenteel de image-tag <code>2</code>. Een exact versienummer maakt de installatie beter reproduceerbaar.</li>
+    <li>De ingestelde hostnaam is <code>status.localhost</code>. Voor toegang van buitenaf is een publiek domein en een correcte HTTPS-configuratie nodig.</li>
+  </ul>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nieuws | Mijn Setup</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="btn secondary" href="/">← Terug naar startpagina</a>
+  <h1>Nieuws – FreshRSS</h1>
+
+  <h2>Waarom?</h2>
+  <p>FreshRSS is een zelfgehoste RSS-lezer. Je kan nieuws en updates van verschillende websites op één plaats verzamelen, zodat je niet telkens elke website afzonderlijk moet bezoeken.</p>
+
+  <h2>Hoe is het ingesteld?</h2>
+  <p>FreshRSS draait in een Docker-container en is verbonden met het gedeelde netwerk <code>proxy</code>. De gegevens en uitbreidingen worden op de host bewaard in de mappen <code>./data</code> en <code>./extensions</code>. De tijdzone is ingesteld op Brussel.</p>
+  <p>De automatische vernieuwing van feeds is ingesteld via <code>CRON_MIN</code> en gebeurt op minuut 13 en 43 van elk uur. Traefik stuurt aanvragen voor <code>news.localhost</code> door naar de webserver op poort <code>80</code>.</p>
+  <pre><code>freshrss:
+  image: freshrss/freshrss:1.29.1
+  restart: unless-stopped
+  environment:
+    TZ: Europe/Brussels
+    CRON_MIN: "13,43"
+  volumes:
+    - ./data:/var/www/FreshRSS/data
+    - ./extensions:/var/www/FreshRSS/extensions
+  networks:
+    - proxy</code></pre>
+
+  <h2>Opmerkingen</h2>
+  <ul>
+    <li>De RSS-feeds worden beheerd via de FreshRSS-webinterface.</li>
+    <li>De gegevensmap zorgt ervoor dat instellingen en feedgegevens behouden blijven wanneer de container opnieuw wordt aangemaakt.</li>
+    <li>De ingestelde hostnaam is <code>news.localhost</code>. Voor toegang van buitenaf is een publiek domein en een correcte HTTPS-configuratie nodig.</li>
+  </ul>
+</body>
+</html>
