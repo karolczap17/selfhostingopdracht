@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Backups | Mijn Setup</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <a class="btn secondary" href="/">← Terug naar startpagina</a>
+    <h1>Backupstrategie</h1>
+
+    <h2>Waarom?</h2>
+    <p>
+      Backups worden gebruikt om gegevensverlies te voorkomen. Wanneer een
+      container verwijderd wordt, een update mislukt of de server beschadigd
+      raakt, kunnen de opgeslagen gegevens met behulp van een backup hersteld
+      worden.
+    </p>
+    <p>
+      De broncode en Docker Compose-bestanden worden bijgehouden op GitHub.
+      Persistente gegevens en gevoelige configuratie worden afzonderlijk lokaal
+      geback-upt.
+    </p>
+
+    <h2>Hoe is het ingesteld?</h2>
+    <p>
+      Voor mijn backups gebruik ik een Bash-script genaamd
+      <code>backup.sh</code>. Dit script maakt gebruik van tijdelijke
+      Docker-containers en het commando <code>tar</code>, gebaseerd op de
+      backupmethode die we in de les hebben gezien.
+    </p>
+    <p>
+      Ik gebruik ubuntu:24.04 omdat dit een LTS-versie is die
+      beveiligingsupdates ontvangt. Voor iedere backup voert het script het
+      volgende commando uit:
+    </p>
+
+    <pre><code>docker pull ubuntu:24.04</code></pre>
+
+    <pre><code>docker run --rm \
+  --network none \
+  --volumes-from taken-db:ro \
+  -v "$DEST":/bak \
+  ubuntu:24.04 \
+  tar -czf /bak/taken-db.tar.gz /var/lib/mysql</code></pre>
+
+    <ul>
+      <li><code>--rm</code>: verwijdert de tijdelijke container na gebruik.</li>
+      <li><code>--network none</code>: schakelt netwerktoegang uit.</li>
+      <li>
+        <code>--volumes-from</code>: koppelt de opslag van een bestaande
+        container.
+      </li>
+      <li><code>:ro</code>: geeft alleen leestoegang tot de brongegevens.</li>
+      <li><code>/bak</code>: is gekoppeld aan de backupmap op de host.</li>
+      <li><code>tar -czf</code>: maakt een gecomprimeerd archief.</li>
+    </ul>
+
+    <h2>Welke gegevens worden opgeslagen?</h2>
+    <ul>
+      <li><strong>Takenbeheer:</strong> de volledige MySQL-database.</li>
+      <li>
+        <strong>FreshRSS:</strong> gebruikersgegevens, abonnementen,
+        instellingen en extensies.
+      </li>
+      <li>
+        <strong>Komga:</strong> configuratie, accounts, database en
+        leesvoortgang.
+      </li>
+      <li><strong>Uptime Kuma:</strong> monitorinstellingen en historiek.</li>
+      <li><strong>Authelia:</strong> configuratie en authenticatiegegevens.</li>
+      <li>
+        <strong>Omgevingsvariabelen:</strong> lokale
+        <code>.env</code>-bestanden.
+      </li>
+    </ul>
+
+    <p>
+      Bij Komga maak ik alleen een backup van de config-map. Ik heb ervoor
+      gekozen om mijn comics niet iedere week mee op te slaan omdat dit veel
+      schijfruimte zou innemen. De comics moeten bij een volledig herstel
+      afzonderlijk teruggezet worden.
+    </p>
+
+    <h2>Een backup uitvoeren</h2>
+    <p>
+      Het script wordt manueel uitgevoerd vanuit de hoofdmap van het project:
+    </p>
+
+    <pre><code>chmod +x backup.sh
+./backup.sh</code></pre>
+
+    <p>
+      De betrokken diensten worden tijdelijk gestopt om te voorkomen dat
+      gegevens tijdens het back-uppen veranderen. Na het maken van de archieven
+      worden de diensten opnieuw opgestart. Het script gebruikt ook
+      <code>trap</code> om de diensten opnieuw te proberen starten wanneer er
+      een fout optreedt.
+    </p>
+
+    <p>
+      Iedere backup wordt opgeslagen in een afzonderlijke map met de datum en
+      het tijdstip.
+    </p>
+
+    <pre><code>selfhosting-bak/
+  datum_tijd/
+    taken-db.tar.gz
+    freshrss.tar.gz
+    komga.tar.gz
+    uptime-kuma.tar.gz
+    authelia.tar.gz
+    secrets.tar.gz</code></pre>
+
+    <h2>Backupbeleid</h2>
+    <ul>
+      <li>Ik maak iedere week manueel een backup met backup.sh.</li>
+      <li>Ik bewaar minstens twee succesvolle backups.</li>
+      <li>Oudere backups verwijder ik zelf om schijfruimte te besparen.</li>
+      <li>De backups worden buiten de Git-repository opgeslagen.</li>
+      <li>Met tar -tzf controleer ik of de archieven leesbaar zijn.</li>
+    </ul>
+
+    <h2>Beveiliging</h2>
+    <p>
+      Omdat backups gevoelige gegevens bevatten, worden ze niet naar GitHub
+      geüpload. De toegangsrechten van de backupmap worden beperkt met
+      <code>chmod 700</code>. De tijdelijke containers krijgen alleen
+      leestoegang tot de brongegevens en hebben geen netwerkverbinding nodig.
+    </p>
+
+    <h2>Hersteltest</h2>
+    <p>
+      Het script controleert met tar -tzf of de gemaakte archieven leesbaar
+      zijn. Dit betekent echter niet automatisch dat alle gegevens succesvol
+      hersteld kunnen worden.
+    </p>
+    <p>
+      Een volledige hersteltest moet nog uitgevoerd worden. Hiervoor wil ik een
+      afzonderlijk Docker-volume gebruiken, zodat mijn huidige database niet
+      aangepast wordt.
+    </p>
+    <h2>Opmerkingen</h2>
+    <ul>
+      <li>
+        Docker-images worden niet geback-upt omdat deze opnieuw gedownload
+        kunnen worden.
+      </li>
+      <li>
+        De diensten zijn tijdens het maken van de backup tijdelijk niet
+        beschikbaar.
+      </li>
+      <li>De backups zijn niet versleuteld.</li>
+      <li>
+        Een backup op dezelfde schijf beschermt niet tegen een defect van die
+        schijf.
+      </li>
+      <li>
+        Een afzonderlijke backup op een andere computer of externe schijf biedt
+        extra bescherming.
+      </li>
+      <li>
+        Een hersteltest is nodig om te controleren of de gegevens effectief
+        hersteld kunnen worden.
+      </li>
+    </ul>
+
+    <p>
+      <a
+        href="https://docs.docker.com/engine/storage/volumes/#back-up-restore-or-migrate-data-volumes"
+      >
+        Officiële Docker-documentatie over backups
+      </a>
+    </p>
+  </body>
+</html>

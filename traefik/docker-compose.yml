@@ -13,8 +13,9 @@ services:
       - --entrypoints.kuma.address=:8082
       - --entrypoints.web.forwardedHeaders.trustedIPs=172.19.0.1/32
       - --entrypoints.tasks.forwardedHeaders.trustedIPs=172.19.0.1/32
+      - --entrypoints.kuma.forwardedHeaders.trustedIPs=172.19.0.1/32
     ports:
-      - "80:80"
+      - "127.0.0.1:80:80"
       - "127.0.0.1:8081:8081"
       - "127.0.0.1:8082:8082"
 

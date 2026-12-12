@@ -1,11 +1,12 @@
 services:
   freshrss:
-    image: freshrss/freshrss:1.29.1  
+    image: freshrss/freshrss:1.29.1
     container_name: freshrss
     restart: unless-stopped
     environment:
       TZ: Europe/Brussels
-      CRON_MIN: "13,43"               
+      CRON_MIN: "13,43"
+      BASE_URL: "https://oa.tailf7c354.ts.net/news"
     volumes:
       - ./data:/var/www/FreshRSS/data
       - ./extensions:/var/www/FreshRSS/extensions
@@ -13,9 +14,9 @@ services:
       - traefik.enable=true
       - traefik.http.routers.freshrss.rule=Host(`oa.tailf7c354.ts.net`) && PathPrefix(`/news`)
       - traefik.http.routers.freshrss.entrypoints=web
-      - traefik.http.routers.freshrss.middlewares=freshrss-strip,authelia@docker
+      - traefik.http.routers.freshrss.middlewares=authelia@docker,freshrss-strip
       - traefik.http.middlewares.freshrss-strip.stripprefix.prefixes=/news
-      - traefik.http.services.freshrss.loadbalancer.server.port=80    
+      - traefik.http.services.freshrss.loadbalancer.server.port=80
     networks:
       - proxy
 

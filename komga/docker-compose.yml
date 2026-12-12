@@ -17,6 +17,7 @@ services:
       - traefik.http.routers.komga.rule=(Host(`oa.tailf7c354.ts.net`) || Host(`comics.localhost`)) && PathPrefix(`/komga`)
       - traefik.http.routers.komga.entrypoints=web
       - traefik.http.services.komga.loadbalancer.server.port=25600
+      - traefik.http.routers.komga.middlewares=authelia@docker
 
 networks:
   proxy:
