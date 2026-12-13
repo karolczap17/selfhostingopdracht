@@ -9,9 +9,9 @@
   <body>
     <div class="intro">
       <h1>Mijn Self-Hosting Setup</h1>
-      <p>Hier kan u vinden wat ik heb en hoe het werkt.</p>
+      <p>Op deze site kan u vinden wat ik selfhost en hoe het werkt.</p>
     </div>
-    <nav class="nav">
+    <nav class="nav main-nav">
       <a class="btn" href="/pages/setup.html">Setup</a>
       <a class="btn" href="/pages/proxy.html">Reverse proxy &amp; access</a>
       <a class="btn" href="/pages/auth.html">Authentication</a>
@@ -23,23 +23,23 @@
       <a class="btn" href="/pages/monitor.html">monitoring van services</a>
     </nav>
 
-    <div class="card">
+    <div class="card services">
       <h2>Diensten</h2>
       <ul>
         <li>
-          <a href="http://oa.tailf7c354.ts.net/komga">Komga</a>: Dienst om
-          comics te beheren en te lezen.
+          <a href="http://oa.tailf7c354.ts.net/komga">Komga</a> Dienst om comics
+          te beheren en te lezen.
         </li>
         <li>
-          <a href="https://oa.tailf7c354.ts.net:8443">Takenbeheer</a>: Eigen
+          <a href="https://oa.tailf7c354.ts.net:8443">Takenbeheer</a> Eigen
           applicatie om je taken bij te houden.
         </li>
         <li>
-          <a href="https://oa.tailf7c354.ts.net:10000">Uptime Kuma</a>: Toont of
+          <a href="https://oa.tailf7c354.ts.net:10000">Uptime Kuma</a> Toont of
           je diensten beschikbaar zijn.
         </li>
         <li>
-          <a href="/news/">FreshRSS</a>: Verzamelt nieuwsberichten van gekozen
+          <a href="/news/">FreshRSS</a> Verzamelt nieuwsberichten van gekozen
           bronnen.
         </li>
       </ul>
@@ -161,6 +161,35 @@ cd selfhostingopdracht</code></pre>
           zijn.
         </li>
       </ul>
+    </div>
+    <div class="card">
+      <h2>Project opstarten en afsluiten</h2>
+
+      <h3>Docker-containers opstarten</h3>
+      <pre><code>docker compose up -d</code></pre>
+
+      <h3>Tailscale Funnel activeren</h3>
+      <pre><code>sudo tailscale funnel --bg 80
+sudo tailscale funnel --bg --https=8443 8081
+sudo tailscale funnel --bg --https=10000 8082</code></pre>
+
+      <h3>Status controleren</h3>
+      <pre><code>docker compose ps
+tailscale funnel status</code></pre>
+
+      <h3>Backup maken</h3>
+      <pre><code>./backup.sh</code></pre>
+
+      <h3>Tailscale Funnel uitschakelen</h3>
+      <pre><code>sudo tailscale funnel reset</code></pre>
+
+      <h3>Docker-containers afsluiten</h3>
+      <pre><code>docker compose down</code></pre>
+
+      <p>
+        De persistente gegevens blijven behouden wanneer de containers
+        afgesloten worden.
+      </p>
     </div>
   </body>
 </html>

@@ -116,10 +116,8 @@
     <h2>Backupbeleid</h2>
     <ul>
       <li>Ik maak iedere week manueel een backup met backup.sh.</li>
-      <li>Ik bewaar minstens twee succesvolle backups.</li>
       <li>Oudere backups verwijder ik zelf om schijfruimte te besparen.</li>
       <li>De backups worden buiten de Git-repository opgeslagen.</li>
-      <li>Met tar -tzf controleer ik of de archieven leesbaar zijn.</li>
     </ul>
 
     <h2>Beveiliging</h2>
@@ -130,17 +128,6 @@
       leestoegang tot de brongegevens en hebben geen netwerkverbinding nodig.
     </p>
 
-    <h2>Hersteltest</h2>
-    <p>
-      Het script controleert met tar -tzf of de gemaakte archieven leesbaar
-      zijn. Dit betekent echter niet automatisch dat alle gegevens succesvol
-      hersteld kunnen worden.
-    </p>
-    <p>
-      Een volledige hersteltest moet nog uitgevoerd worden. Hiervoor wil ik een
-      afzonderlijk Docker-volume gebruiken, zodat mijn huidige database niet
-      aangepast wordt.
-    </p>
     <h2>Opmerkingen</h2>
     <ul>
       <li>

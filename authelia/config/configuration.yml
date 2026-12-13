@@ -1,5 +1,11 @@
 server:
   address: 'tcp://:9091/authelia'
+  endpoints:
+    authz:
+      forward-auth:
+        implementation: 'ForwardAuth'
+        authn_strategies:
+          - name: 'CookieSession'
 
 authentication_backend:
   password_reset:

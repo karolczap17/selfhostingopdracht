@@ -22,5 +22,55 @@ a{
     text-align: center;
 }
 .intro p{
+    padding-bottom: 1vh;
     text-decoration:underline;
+}
+
+.services ul {
+    list-style: none;
+    padding: 0;
+}
+
+.services li {
+    margin-bottom: 16px;
+}
+
+.services a {
+    display: block;
+    width: fit-content;
+    color: #d5c9a5;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    margin-bottom: 4px;
+    transition: color 0.2s ease;
+}
+
+.services a::after {
+    content: " ↗";
+    display: inline-block;
+    font-size: 0.85em;
+    margin-left: 3px;
+}
+
+.services a:hover {
+    color: var(--accent);
+}
+.main-nav {
+    width: calc(100vw - 3rem);
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    justify-content: center;
+    flex-wrap: nowrap;
+}
+
+.main-nav .btn {
+    white-space: nowrap;
+}
+
+@media (max-width: 1500px) {
+    .main-nav {
+        flex-wrap: wrap;
+    }
 }
