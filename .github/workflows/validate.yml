@@ -1,0 +1,38 @@
+name: Validate Selfhosting Setup
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    env:
+      MYSQL_DATABASE: test
+      MYSQL_USER: test
+      MYSQL_PASSWORD: test-password
+      MYSQL_ROOT_PASSWORD: test-root-password
+      AUTHELIA_SESSION_SECRET: dummy-session-secret
+      AUTHELIA_STORAGE_ENCRYPTION_KEY: dummy-storage-key
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate Docker Compose
+        run: docker compose config --quiet
+
+      - name: Validate Bash scripts
+        run: |
+          bash -n start.sh
+          bash -n stop.sh
+          bash -n backup.sh
+
+      - name: Build custom application
+        run: docker compose build api web
