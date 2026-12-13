@@ -39,7 +39,6 @@
     <pre><code>docker pull ubuntu:24.04</code></pre>
 
     <pre><code>docker run --rm \
-  --network none \
   --volumes-from taken-db:ro \
   -v "$DEST":/bak \
   ubuntu:24.04 \
@@ -47,7 +46,6 @@
 
     <ul>
       <li><code>--rm</code>: verwijdert de tijdelijke container na gebruik.</li>
-      <li><code>--network none</code>: schakelt netwerktoegang uit.</li>
       <li>
         <code>--volumes-from</code>: koppelt de opslag van een bestaande
         container.
@@ -124,19 +122,25 @@
     <p>
       Omdat backups gevoelige gegevens bevatten, worden ze niet naar GitHub
       geüpload. De toegangsrechten van de backupmap worden beperkt met
-      <code>chmod 700</code>. De tijdelijke containers krijgen alleen
-      leestoegang tot de brongegevens en hebben geen netwerkverbinding nodig.
+      <code>chmod 700</code>. Het script gebruikt ook <code>umask 077</code>
+      om de toegangsrechten van nieuw aangemaakte bestanden te beperken. De
+      tijdelijke containers krijgen alleen leestoegang tot de brongegevens.
     </p>
 
     <h2>Opmerkingen</h2>
     <ul>
       <li>
-        Docker-images worden niet geback-upt omdat deze opnieuw gedownload
-        kunnen worden.
+        Pas de variabelen <code>PROJECT</code> en <code>BACKUP</code>
+        bovenaan het backup.sh-script aan zodat de paden overeenkomen met de
+        projectmap en backupmap op je eigen computer.
       </li>
       <li>
-        De diensten zijn tijdens het maken van de backup tijdelijk niet
-        beschikbaar.
+        Docker-images worden niet geback-upt omdat deze opnieuw gedownload of
+        gebouwd kunnen worden.
+      </li>
+      <li>
+        De betrokken diensten zijn tijdens het maken van de backup tijdelijk
+        niet beschikbaar.
       </li>
       <li>De backups zijn niet versleuteld.</li>
       <li>
@@ -146,10 +150,6 @@
       <li>
         Een afzonderlijke backup op een andere computer of externe schijf biedt
         extra bescherming.
-      </li>
-      <li>
-        Een hersteltest is nodig om te controleren of de gegevens effectief
-        hersteld kunnen worden.
       </li>
     </ul>
 

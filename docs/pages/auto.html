@@ -1,0 +1,197 @@
+
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Automation &amp; Git | Mijn Setup</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <a class="btn secondary" href="/">← Terug naar startpagina</a>
+
+    <h1>Automation &amp; Git</h1>
+
+    <h2>Waarom?</h2>
+    <p>
+      Automatisering zorgt ervoor dat ik mijn infrastructuur gemakkelijk
+      kan opstarten, afsluiten en controleren zonder telkens alle
+      commando's manueel uit te voeren.
+    </p>
+
+    <h2>Docker Compose</h2>
+    <p>
+      Iedere dienst heeft een eigen Docker Compose-bestand. Deze bestanden
+      worden opgenomen in het Compose-bestand in de hoofdmap van het
+      project. Hierdoor kan ik alle diensten centraal beheren.
+    </p>
+
+    <h2>Start- en stopscripts</h2>
+    <p>
+      Ik gebruik twee Bash-scripts om mijn volledige omgeving op te starten
+      en af te sluiten. Deze scripts staan in de hoofdmap van het project.
+    </p>
+
+    <p>Maak de scripts indien nodig uitvoerbaar:</p>
+
+    <pre><code>chmod +x start.sh stop.sh</code></pre>
+
+    <h3>Project opstarten</h3>
+
+    <pre><code>./start.sh</code></pre>
+
+    <p>Dit script voert de volgende stappen uit:</p>
+
+    <ol>
+      <li>Docker en Tailscale opstarten.</li>
+      <li>Het Docker-netwerk proxy controleren en indien nodig aanmaken.</li>
+      <li>De Docker Compose-configuratie controleren.</li>
+      <li>De nodige images bouwen en containers opstarten.</li>
+      <li>Wachten tot de containers draaien of healthy zijn.</li>
+      <li>De drie Tailscale Funnels activeren.</li>
+      <li>De status van de containers en Funnels tonen.</li>
+    </ol>
+
+    <h3>Project afsluiten</h3>
+
+    <pre><code>./stop.sh</code></pre>
+
+    <p>Dit script voert de volgende stappen uit:</p>
+
+    <ol>
+      <li>Alle Tailscale Funnels op deze machine uitschakelen.</li>
+      <li>De Docker Compose-omgeving afsluiten.</li>
+      <li>De Tailscale-service stoppen.</li>
+    </ol>
+
+    <p>
+      Bij het afsluiten worden de persistente volumes en lokale gegevens
+      niet verwijderd.
+    </p>
+
+    <h2>Automatische containerherstart</h2>
+
+    <p>
+      Mijn containers gebruiken de volgende restart policy:
+    </p>
+
+    <pre><code>restart: unless-stopped</code></pre>
+
+    <p>
+      Hierdoor probeert Docker containers automatisch opnieuw op te
+      starten wanneer ze onverwacht stoppen of wanneer Docker opnieuw
+      gestart wordt. Containers die ik bewust gestopt heb, worden niet
+      automatisch opnieuw gestart.
+    </p>
+
+    <p>
+      Een container wordt niet automatisch herstart enkel omdat zijn
+      healthcheck aangeeft dat hij unhealthy is.
+    </p>
+
+    <h2>Git en GitHub</h2>
+
+    <p>
+      Ik gebruik Git voor het versiebeheer van mijn broncode,
+      Docker Compose-bestanden, scripts en documentatie.
+      De repository wordt bijgehouden op GitHub.
+    </p>
+
+    <p>
+      Gevoelige configuratie, wachtwoorden en persistente gegevens worden
+      lokaal bewaard en uitgesloten via het .gitignore-bestand.
+    </p>
+
+    <h2>GitHub Actions</h2>
+
+    <p>
+      Voor automatische validatie gebruik ik GitHub Actions.
+      De configuratie hiervan staat in:
+    </p>
+
+    <pre><code>.github/workflows/validate.yml</code></pre>
+
+    <p>
+      De workflow wordt uitgevoerd bij een push naar main,
+      een pull request of wanneer ik deze manueel start.
+    </p>
+
+    <h3>CI-validatie</h3>
+
+    <p>
+      CI staat voor Continuous Integration. Hiermee kan ik automatisch
+      controleren of wijzigingen aan mijn project bepaalde fouten bevatten.
+    </p>
+
+    <ol>
+      <li>
+        <strong>Checkout:</strong> haalt de repository op naar een
+        tijdelijke Ubuntu-runner van GitHub.
+      </li>
+      <li>
+        <strong>Docker Compose:</strong> controleert of de
+        Compose-configuratie geldig is.
+      </li>
+      <li>
+        <strong>Bash-scripts:</strong> controleert de syntax van
+        start.sh, stop.sh en backup.sh.
+      </li>
+      <li>
+        <strong>Build:</strong> bouwt de Docker-images van mijn
+        eigen Angular- en Express-applicatie.
+      </li>
+    </ol>
+
+    <h3>Beveiliging</h3>
+
+    <p>
+      De workflow gebruikt fictieve omgevingsvariabelen in plaats van
+      mijn echte wachtwoorden en geheime sleutels.
+      De workflow heeft alleen leesrechten op de repository.
+    </p>
+
+    <h2>Opmerkingen</h2>
+
+    <ul>
+      <li>
+        GitHub Actions controleert de configuratie en het bouwen van
+        mijn applicatie, maar voert geen automatische deployment uit.
+      </li>
+      <li>
+        De workflow controleert de syntax van de Bash-scripts,
+        maar voert de scripts zelf niet uit.
+      </li>
+      <li>
+        De werking van de applicaties en publieke bereikbaarheid
+        moeten afzonderlijk getest worden.
+      </li>
+      <li>
+        Docker en Tailscale moeten vooraf geïnstalleerd en
+        geconfigureerd zijn.
+      </li>
+      <li>
+        De start- en stopscripts zijn bedoeld voor mijn Linux-omgeving
+        met systemd.
+      </li>
+      <li>
+        Het stoppen van Tailscale heeft ook invloed op eventuele
+        andere Tailscale-verbindingen op dezelfde machine.
+      </li>
+      <li>
+        Backups worden bewust manueel uitgevoerd met backup.sh.
+      </li>
+    </ul>
+
+    <p>
+      <a href="https://github.com/karolczap17/selfhostingopdracht">
+        GitHub-repository
+      </a>
+    </p>
+
+    <p>
+      <a href="https://github.com/karolczap17/selfhostingopdracht/actions">
+        GitHub Actions-resultaten
+      </a>
+    </p>
+  </body>
+</html>
